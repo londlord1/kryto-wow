@@ -1,0 +1,8 @@
+logs/
+config/db.php
+config/app.php
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
