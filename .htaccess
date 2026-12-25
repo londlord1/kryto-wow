@@ -1,0 +1,16 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Блокируем прямой доступ к служебным папкам
+    RewriteRule ^app(/|$)      - [F,L]
+    RewriteRule ^config(/|$)   - [F,L]
+    RewriteRule ^views(/|$)    - [F,L]
+    RewriteRule ^logs(/|$)     - [F,L]
+
+    # Всё, что не файл/папка → index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
